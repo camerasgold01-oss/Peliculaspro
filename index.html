@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GOLD CELL | Matrix Compatibilidade Profissional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(ellipse at 20% 30%, #0A0A0F, #000000);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #F5F0E8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Efeito de glow premium */
+    .orb {
+      position: fixed;
+      width: 70vw;
+      height: 70vw;
+      background: radial-gradient(circle, rgba(255, 190, 50, 0.08), transparent 70%);
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { top: -20vh; left: -20vw; }
+    .orb-2 { bottom: -30vh; right: -15vw; }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* HEADER AURUM */
+    .gold-header {
+      background: rgba(15, 15, 22, 0.68);
+      backdrop-filter: blur(18px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 200, 70, 0.25);
+      padding: 1.6rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,215,0,0.1);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .icon-gold {
+      width: 65px;
+      height: 65px;
+      background: linear-gradient(135deg, #F5B042, #E07C00);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #0a0a0a;
+      box-shadow: 0 0 18px rgba(255,180,40,0.5);
+    }
+    .title-text h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, #FFF5E0, #FFD58C);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .title-text p {
+      font-size: 0.8rem;
+      color: #BCB8B0;
+      font-weight: 500;
+    }
+
+    .status-chip {
+      background: rgba(255, 185, 55, 0.12);
+      border-radius: 100px;
+      padding: 8px 22px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid rgba(255,185,55,0.3);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Ferramentas */
+    .glass-panel {
+      background: rgba(12, 12, 18, 0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 200, 70, 0.1);
+      padding: 1.8rem 2rem;
+      margin-bottom: 2rem;
+      transition: all 0.2s;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #FFB347;
+      padding-left: 1rem;
+    }
+    .section-head i {
+      color: #FFC857;
+    }
+
+    .brand-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .brand-btn {
+      background: #13131C;
+      border: 1px solid rgba(255, 190, 55, 0.25);
+      border-radius: 44px;
+      padding: 12px 28px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      font-size: 0.9rem;
+      color: #E9E2D0;
+    }
+    .brand-btn i {
+      color: #FFB84D;
+      font-size: 1.1rem;
+    }
+    .brand-btn:hover {
+      background: #20202C;
+      border-color: #FFBF55;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+    }
+
+    /* search */
+    .search-wrapper {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .search-field {
+      flex: 1;
+      background: #0C0C12;
+      border: 1px solid rgba(255, 195, 65, 0.25);
+      border-radius: 80px;
+      display: flex;
+      align-items: center;
+      padding: 4px 8px 4px 24px;
+      transition: 0.2s;
+    }
+    .search-field:focus-within {
+      border-color: #FFBC44;
+      box-shadow: 0 0 0 3px rgba(255, 180, 60, 0.2);
+    }
+    .search-field i {
+      color: #FFB84D;
+    }
+    .search-field input {
+      background: transparent;
+      border: none;
+      padding: 16px 12px;
+      font-size: 0.95rem;
+      width: 100%;
+      color: white;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-field input::placeholder {
+      color: #6A6A7C;
+    }
+    .gold-btn {
+      background: linear-gradient(105deg, #FFB84D, #F59E1E);
+      border: none;
+      border-radius: 60px;
+      padding: 0 28px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #0f0f0f;
+    }
+    .gold-btn:hover {
+      transform: scale(0.96);
+      box-shadow: 0 4px 16px rgba(255, 170, 40, 0.4);
+    }
+
+    /* sugestões */
+    .suggest-box {
+      background: #111117;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 180, 50, 0.35);
+      max-height: 260px;
+      overflow-y: auto;
+      margin-top: 12px;
+      display: none;
+      backdrop-filter: blur(4px);
+    }
+    .suggest-item {
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: 0.1s;
+      font-weight: 500;
+    }
+    .suggest-item:hover {
+      background: rgba(255, 180, 60, 0.15);
+      color: #FFE2A5;
+    }
+
+    /* Modelos da marca */
+    .models-marquee {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .model-chip {
+      background: #191923;
+      border-radius: 40px;
+      padding: 8px 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid rgba(255,200,80,0.2);
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .model-chip:hover {
+      background: #2A2A38;
+      border-color: #FFBC44;
+      transform: translateY(-1px);
+    }
+
+    /* resultado compatibilidade */
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .compat-card {
+      background: #12121A;
+      border-radius: 24px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid rgba(255, 180, 50, 0.15);
+      transition: 0.2s;
+      font-weight: 600;
+    }
+    .compat-card i {
+      color: #27E0A1;
+      font-size: 1.3rem;
+    }
+    .compat-card:hover {
+      background: #1C1C28;
+      border-color: #FFB347;
+      transform: translateY(-2px);
+    }
+    .empty-results {
+      text-align: center;
+      padding: 58px 20px;
+      color: #AAA9B5;
+    }
+    .empty-results i {
+      font-size: 3rem;
+      color: #FFB347;
+      margin-bottom: 1rem;
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.75rem;
+      border-top: 1px solid rgba(255,180,55,0.15);
+      padding-top: 2rem;
+      color: #8A8A9C;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-note .credit {
+      background: rgba(255, 180, 50, 0.08);
+      padding: 5px 14px;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.7rem;
+      letter-spacing: 0.3px;
+      transition: 0.2s;
+    }
+    .footer-note .credit a {
+      color: #FFD58C;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .footer-note .credit a:hover {
+      text-decoration: underline;
+      filter: brightness(1.1);
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 16px; }
+      .glass-panel { padding: 1.4rem; }
+      .gold-header { flex-direction: column; align-items: flex-start; }
+      .search-wrapper { flex-direction: column; }
+      .gold-btn { justify-content: center; padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="container">
+  <div class="gold-header">
+    <div class="logo-area">
+      <div class="icon-gold"><i class="fa-solid fa-crown"></i></div>
+      <div class="title-text">
+        <h1>GOLD CELL <span style="font-size:0.9rem;">| MATRIX</span></h1>
+        <p>Sistema definitivo de compatibilidade • Películas Premium</p>
+      </div>
+    </div>
+    <div class="status-chip"><i class="fa-regular fa-circle-check"></i> Base Gold 2025 · 470+ modelos</div>
+  </div>
+
+  <!-- Marcas Rápidas -->
+  <div class="glass-panel">
+    <div class="section-head"><i class="fa-solid fa-bolt"></i> Marcas Estratégicas</div>
+    <div class="brand-strip" id="brandsContainer"></div>
+    <div id="brandModelsContainer" class="models-marquee"></div>
+  </div>
+
+  <!-- Busca principal -->
+  <div class="glass-panel">
+    <div class="section-head"><i class="fa-solid fa-magnifying-glass"></i> Busca Inteligente</div>
+    <div class="search-wrapper">
+      <div class="search-field">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" id="searchModelInput" placeholder="Ex: SAMSUNG A24, IPHONE 13, MOTO G54, REDMI NOTE 10..." autocomplete="off">
+      </div>
+      <button class="gold-btn" id="searchBtn"><i class="fa-solid fa-arrow-right-to-bracket"></i> VERIFICAR</button>
+    </div>
+    <div id="globalSuggestions" class="suggest-box"></div>
+  </div>
+
+  <!-- Área de resultados de compatibilidade -->
+  <div class="glass-panel">
+    <div class="section-head"><i class="fa-solid fa-shield-halbed"></i> Películas Compatíveis</div>
+    <div id="compatibilityResult">
+      <div class="empty-results">
+        <i class="fa-regular fa-mobile-notch"></i>
+        <h3>⚡ Selecione um modelo</h3>
+        <p>Clique em uma marca, digite na busca ou escolha um modelo para ver os compatíveis.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span><i class="fa-regular fa-gem"></i> GOLD CELL PRO · Matriz completa de compatibilidade</span>
+    <span class="credit">
+      <i class="fa-regular fa-code"></i>
+      <a href="https://www.instagram.com/gold_cell010?igsh=MTVrOGVvbW40NnA3dA%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">
+        Desenvolvido por gold_cell01
+      </a>
+    </span>
+  </div>
+</div>
+
+<script>
+  // --------------------------------------------------------------
+  // BASE COMPLETA DE COMPATIBILIDADE (conforme lista fornecida)
+  // Organizada em grupos de modelos compatíveis entre si.
+  // --------------------------------------------------------------
+  const COMPATIBILITY_GROUPS = [
+    ["SAMSUNG A16", "SAMSUNG A26"],
+    ["SAMSUNG A15"],
+    ["SAMSUNG A24", "SAMSUNG M34", "SAMSUNG A34", "SAMSUNG A25", "SAMSUNG S22+", "SAMSUNG M15", "SAMSUNG S23FE"],
+    ["SAMSUNG A05S", "SAMSUNG A06", "POCO C65", "SAMSUNG A05", "REDMI 13C", "REALME NOTE 50", "REALME C51", "REDMI A3"],
+    ["SAMSUNG M12", "SAMSUNG A12", "SAMSUNG A03", "SAMSUNG A03S", "SAMSUNG A32 5G", "SAMSUNG A02", "SAMSUNG A13"],
+    ["SAMSUNG A30S", "SAMSUNG A30", "SAMSUNG A50", "SAMSUNG A20", "SAMSUNG M30", "MOTOROLA ONE ZOOM", "MOTO G8 PLUS", "MOTO G8 PLAY", "MOTO ONE MACRO", "REDMI NOTE 7", "REDMI NOTE 8", "LG K22"],
+    ["SAMSUNG A14"],
+    ["SAMSUNG A05", "SAMSUNG A05S", "SAMSUNG M14", "MOTO G50", "MOTO E20", "MOTO E7 PLUS", "MOTO E7 POWER", "MOTO G9 NPLAY", "MOTO G20", "MOTO G30", "MOTO G10", "SAMSUNG A22", "SAMSUNG A13", "SAMSUNG A02", "SAMSUNG A03", "SAMSUNG A04"],
+    ["SAMSUNG A02S", "SAMSUNG A03", "SAMSUNG A03S", "SAMSUNG A13", "SAMSUNG A23", "SAMSUNG A70", "SAMSUNG M12", "MOTO G20", "MOTO G9 PLAY"],
+    ["SAMSUNG A24 4G", "SAMSUNG M34 4G", "SAMSUNG M21S", "SAMSUNG M31"],
+    ["SAMSUNG A03S", "SAMSUNG A02S", "REALME C25", "SAMSUNG M22", "SAMSUNG A12", "SAMSUNG A02", "SAMSUNG A04"],
+    ["SAMSUNG A03", "SAMSUNG A03S", "SAMSUNG A03 CORE", "SAMSUNG A12", "SAMSUNG A13", "SAMSUNG A70", "SAMSUNG M12", "MOTO G10", "MOTO G30"],
+    ["SAMSUNG A03 CORE", "SAMSUNG A03", "SAMSUNG A03S", "SAMSUNG A12", "SAMSUNG A13", "SAMSUNG A70", "MOTO E20", "MOTO G10", "MOTO G20", "MOTO G30"],
+    ["SAMSUNG A52", "SAMSUNG A31", "REDMI NOTE 10 S", "REALME 7 PRO", "SAMSUNG A11", "SAMSUNG A53", "SAMSUNG A51", "REDMI NOTE 11 4G"],
+    ["SAMSUNG A52S 5G", "MOTOROLA MOTO G52", "MOTO G82", "MOTO G84", "MOTO G72", "MOTOROLA EDGE 30", "SAMSUNG S23 PLUS", "MI 11 LIGHT", "REDMI NOTE 11", "REDMI NOTE 11S"],
+    ["SAMSUNG A04S", "SAMSUNG A03", "SAMSUNG A03S", "SAMSUNG A03 CORE", "SAMSUNG A02", "SAMSUNG A02S", "SAMSUNG A02 CORE", "SAMSUNG A12"],
+    ["SAMSUNG A04", "SAMSUNG A03", "SAMSUNG A03S", "SAMSUNG A03 CORE", "SAMSUNG A02", "SAMSUNG A02S", "SAMSUNG A02 CORE", "SAMSUNG A12", "SAMSUNG A04E", "SAMSUNG A04 CORE"],
+    ["SAMSUNG A04E", "SAMSUNG A03", "SAMSUNG A03S", "SAMSUNG A03 CORE", "SAMSUNG A02", "SAMSUNG A02S", "SAMSUNG A02 CORE", "SAMSUNG A12"],
+    ["SAMSUNG A35", "SAMSUNG A55", "SAMSUNG M35"],
+    ["SAMSUNG A36", "SAMSUNG A56", "SAMSUNG S24 FE"],
+    ["SAMSUNG A11", "SAMSUNG M11"],
+    ["SAMSUNG A12", "SAMSUNG M12"],
+    ["SAMSUNG A13 4G", "SAMSUNG A13 5G", "SAMSUNG A23"],
+    ["SAMSUNG S24", "SAMSUNG S23", "IPHONE 15 PRO"],
+    ["SAMSUNG S24 PLUS", "SAMSUNG A54", "SAMSUNG S23 PLUS", "SAMSUNG S22 PLUS", "SAMSUNG S25 PLUS"],
+    ["SAMSUNG S23 FE", "SAMSUNG S22 PLUS", "SAMSUNG A54", "SAMSUNG S23 PLUS"],
+    ["SAMSUNG A21", "SAMSUNG A21S"],
+    ["SAMSUNG A23", "SAMSUNG A13"],
+    ["SAMSUNG J5", "SAMSUNG J3"],
+    ["SAMSUNG J6 PLUS", "SAMSUNG J4 PLUS", "SAMSUNG J4 CORE"],
+    ["SAMSUNG J7 2017", "SAMSUNG J7 PRO"],
+    ["NOKIA G11 PLUS", "SAMSUNG A22 5G", "SAMSUNG A12", "SAMSUNG A13", "SAMSUNG A03", "SAMSUNG A02", "MOTO E13", "MOTO E22", "MOTO E20"],
+    ["XIAOMI REDMI NOTE 8", "REDMI NOTE 7", "SAMSUNG A20", "SAMSUNG A30", "MOTO G7", "MOTO G7 PLUS", "MOTO G8 PLUS", "MOTO G8 PLAY", "MOTO ONE ZOOM", "K40S"],
+    ["OPPO A72 4G", "XIAOMI REDMI NOTE 13 PRO", "MOTOROLA MOTO G13", "MOTO G04", "MOTO G04S", "XIAOMI POCO F5 PRO", "POCO M4 PRO", "XIAOMI 12T"],
+    ["MOTO G54", "MOTO G71", "MOTO G62", "MOTO G53", "MOTO G32", "MOTO G13", "MOTO G22", "MOTO G14"],
+    ["MOTO G04", "MOTO G73", "MOTO G32", "MOTO G13", "MOTO G23", "SAMSUNG A04"],
+    ["MOTOROLA MOTO G04S", "MOTOROLA MOTO G24", "MOTO G14", "MOTO G54", "MOTO G32", "MOTO E13", "REDMI NOTE 12"],
+    ["MOTO G75", "MOTO G05"],
+    ["MOTO G45", "MOTO G13"],
+    ["MOTO G31", "MOTO G41", "MOTO G71"],
+    ["MOTO G52", "MOTO G82"],
+    ["MOTO G62", "MOTO G32"],
+    ["MOTO E32", "MOTO G22", "MOTO G14"],
+    ["MOTO G13", "MOTO G23", "MOTO G53"],
+    ["MOTO G14", "MOTO G54", "MOTO G55"],
+    ["MOTO G15", "MOTO G35", "MOTO G75", "MOTO G05"],
+    ["MOTO E20", "MOTO E13"],
+    ["MOTO E40", "MOTO E30"],
+    ["MOTO E7", "MOTO E7 PLUS"],
+    ["MOTO G9", "MOTO G9 PLAY"],
+    ["MOTO G8 PLAY", "MOTO G8 PLUS"],
+    ["MOTO G32", "MOTO G73", "MOTO G71S", "XIAOMI REDMI NOTE 11", "REDMI NOTE 11S", "XIAOMI POCO M3 5G", "POCO M4 PRO 4G"],
+    ["POCO X3", "POCO X3 PRO"],
+    ["REDMI 12", "A80", "A90"],
+    ["REDMI NOTE 10", "REDMI NOTE 10S", "MI 11 LITE"],
+    ["REDMI NOTE 12 4G", "POCO M6 PRO"],
+    ["REDMI NOTE 12 PRO 5G", "REDMI NOTE 13 4G", "REDMI NOTE 13 5G"],
+    ["POCO F5", "REDMI NOTE 11 5G"],
+    ["POCO C3", "REDMI 13C 4G", "REDMI 13C 5G"],
+    ["POCO C40", "REDMI 12C", "REDMI 10C"],
+    ["POCO X5 PRO", "POCO F4 GT"],
+    ["POCO M4 PRO", "POCO F4 5G", "POCO X4 PRO"],
+    ["XIAOMI MI 12T", "REDMI NOTE 9", "REDMI NOTE 13 PRO", "POCO X5"],
+    ["ITEL A05S", "SAMSUNG A23", "SAMSUNG A13", "SAMSUNG A12", "SAMSUNG A03S", "SAMSUNG A04 5G", "REDMI 9 POWER", "REDMI 9T", "SAMSUNG A20S", "POCO M3", "REDMI 9A", "REDMI 9C"],
+    ["XIAOMI REDMI 13C", "REDMI 13C 5G", "REDMI 13C 4G", "POCO C65", "SAMSUNG A05", "SAMSUNG A05S", "REALME NOTE 50", "REALME C51", "REDMI A3"],
+    ["XIAOMI REDMI NOTE 13 4G", "REDMI NOTE 13 PRO 5G", "REDMI NOTE 11 PRO", "REDMI NOTE 11 PRO PLUS"],
+    ["REDMI NOTE 11", "REDMI NOTE 11 PRO", "POCO X4 PRO", "POCO X6", "MI 13T", "MI 13T PRO"],
+    ["XIAOMI REDMI 9A", "XIAOMI REDMI 10A"],
+    ["XIAOMI REDMI 8", "XIAOMI REDMI 8A"],
+    ["XIAOMI REDMI NOTE 7", "REDMI NOTE 7 PRO"],
+    ["XIAOMI REDMI REDMI A5", "REDMI A4", "REDMI 14C", "POCO C75"],
+    ["IPHONE 13", "IPHONE 14", "IPHONE 13 PRO", "IPHONE 16E"],
+    ["IPHONE XR", "IPHONE 11"],
+    ["IPHONE X", "IPHONE 11 PRO"],
+    ["IPHONE XS MAX", "IPHONE 11 PRO MAX"],
+    ["IPHONE 15 PLUS", "IPHONE 15 PRO MAX"],
+    ["IPHONE 6", "IPHONE 7", "IPHONE 8G 4.7"],
+    ["IPHONE 7 PLUS", "IPHONE 8 PLUS"],
+    ["IPHONE 12", "IPHONE 12 PRO"],
+    ["IPHONE 13 PRO", "IPHONE 13 PRO MAX"],
+    ["IPHONE 15 PRO", "IPHONE 14 PRO MAX"],
+    ["REALME C55", "MOTO G35", "MOTO G75", "MOTO G15", "MOTO G05"]
+  ];
+
+  // Construir mapa de compatibilidade
+  const compatibilityMap = new Map(); // modelo -> Set de compatíveis
+  function buildCompatibility() {
+    for (const group of COMPATIBILITY_GROUPS) {
+      const normalizedGroup = group.map(m => m.trim().toUpperCase());
+      for (const model of normalizedGroup) {
+        if (!compatibilityMap.has(model)) compatibilityMap.set(model, new Set());
+        const set = compatibilityMap.get(model);
+        normalizedGroup.forEach(m => set.add(m));
+      }
+    }
+  }
+  buildCompatibility();
+
+  // Lista completa de todos os modelos (normalizados e originais para exibição)
+  const allModelsSet = new Set();
+  for (const group of COMPATIBILITY_GROUPS) {
+    group.forEach(m => allModelsSet.add(m.trim()));
+  }
+  const allModelsList = Array.from(allModelsSet).sort();
+
+  // Detectar marca principal para botões e filtro
+  function detectBrand(model) {
+    const upper = model.toUpperCase();
+    if (upper.startsWith("SAMSUNG")) return "Samsung";
+    if (upper.startsWith("IPHONE")) return "iPhone";
+    if (upper.startsWith("MOTO") || upper.startsWith("MOTOROLA")) return "Motorola";
+    if (upper.startsWith("REDMI") || upper.startsWith("POCO") || upper.startsWith("XIAOMI")) return "Xiaomi";
+    if (upper.startsWith("REALME")) return "Realme";
+    if (upper.startsWith("ITEL")) return "Itel";
+    if (upper.startsWith("NOKIA")) return "Nokia";
+    if (upper.startsWith("OPPO")) return "Oppo";
+    if (upper.startsWith("LG")) return "LG";
+    return "Outras";
+  }
+
+  const brandsMap = new Map();
+  allModelsList.forEach(model => {
+    const brand = detectBrand(model);
+    if (!brandsMap.has(brand)) brandsMap.set(brand, []);
+    brandsMap.get(brand).push(model);
+  });
+
+  // Renderizar botões de marcas
+  const brandsContainer = document.getElementById("brandsContainer");
+  const brandModelsDiv = document.getElementById("brandModelsContainer");
+  function renderBrands() {
+    const brandOrder = ["Samsung", "Xiaomi", "Motorola", "iPhone", "Realme", "Itel", "Nokia", "Oppo", "LG", "Outras"];
+    for (let brand of brandOrder) {
+      if (brandsMap.has(brand)) {
+        const btn = document.createElement("button");
+        btn.className = "brand-btn";
+        btn.innerHTML = `<i class="fa-solid fa-mobile-screen-button"></i> ${brand}`;
+        btn.onclick = () => {
+          const models = brandsMap.get(brand);
+          brandModelsDiv.innerHTML = models.map(m => `<div class="model-chip" data-model="${m}">${m}</div>`).join('');
+          // Adiciona evento nos chips
+          document.querySelectorAll('.model-chip').forEach(chip => {
+            chip.addEventListener('click', (e) => {
+              const selectedModel = chip.getAttribute('data-model');
+              document.getElementById("searchModelInput").value = selectedModel;
+              showCompatibility(selectedModel);
+              brandModelsDiv.innerHTML = ''; // opcional limpar
+            });
+          });
+        };
+        brandsContainer.appendChild(btn);
+      }
+    }
+  }
+  renderBrands();
+
+  // Mostrar compatibilidade
+  function showCompatibility(modelRaw) {
+    const normalized = modelRaw.trim().toUpperCase();
+    if (!compatibilityMap.has(normalized)) {
+      document.getElementById("compatibilityResult").innerHTML = `
+        <div class="empty-results">
+          <i class="fa-regular fa-circle-exclamation"></i>
+          <h3>Modelo não catalogado</h3>
+          <p>O modelo "${modelRaw}" não está na base de compatibilidade. Tente outra variação ou entre em contato.</p>
+        </div>
+      `;
+      return;
+    }
+    const compatSet = compatibilityMap.get(normalized);
+    const compatibles = Array.from(compatSet).sort();
+    // Exibir com nome original (primeira ocorrência capitalizada)
+    const displayModel = modelRaw;
+    document.getElementById("compatibilityResult").innerHTML = `
+      <div style="display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+        <span style="background:#1C1C28; padding:6px 20px; border-radius:100px;"><i class="fa-regular fa-circle-check"></i> ${displayModel}</span>
+        <span style="color:#FFD966; font-weight:500;"><i class="fa-solid fa-layer-group"></i> ${compatibles.length} modelo(s) compatível(is)</span>
+      </div>
+      <div class="result-grid">
+        ${compatibles.map(c => `<div class="compat-card"><i class="fa-regular fa-circle-check"></i> ${c}</div>`).join('')}
+      </div>
+    `;
+  }
+
+  // Busca e sugestões
+  const searchInput = document.getElementById("searchModelInput");
+  const searchBtn = document.getElementById("searchBtn");
+  const suggestionsDiv = document.getElementById("globalSuggestions");
+
+  function updateSuggestions(term) {
+    const termUpper = term.trim().toUpperCase();
+    if (termUpper.length === 0) {
+      suggestionsDiv.style.display = "none";
+      return;
+    }
+    const filtered = allModelsList.filter(m => m.toUpperCase().includes(termUpper)).slice(0, 12);
+    if (filtered.length === 0) {
+      suggestionsDiv.style.display = "none";
+      return;
+    }
+    suggestionsDiv.innerHTML = filtered.map(m => `<div class="suggest-item"><i class="fa-solid fa-mobile"></i> ${m}</div>`).join('');
+    suggestionsDiv.style.display = "block";
+    document.querySelectorAll(".suggest-item").forEach(el => {
+      el.addEventListener("click", () => {
+        const selected = el.innerText.trim();
+        searchInput.value = selected;
+        suggestionsDiv.style.display = "none";
+        showCompatibility(selected);
+      });
+    });
+  }
+
+  searchInput.addEventListener("input", (e) => {
+    updateSuggestions(e.target.value);
+  });
+  searchBtn.addEventListener("click", () => {
+    const val = searchInput.value.trim();
+    if (val) showCompatibility(val);
+    suggestionsDiv.style.display = "none";
+  });
+  searchInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") searchBtn.click();
+  });
+  document.addEventListener("click", (e) => {
+    if (!suggestionsDiv.contains(e.target) && e.target !== searchInput) suggestionsDiv.style.display = "none";
+    if (brandModelsDiv && !brandModelsDiv.contains(e.target) && !e.target.closest('.brand-btn')) {
+      // manter opcional, não apagar imediatamente mas não interfere
+    }
+  });
+
+  // Modelo inicial para mostrar destaque
+  showCompatibility("SAMSUNG A24");
+  searchInput.value = "SAMSUNG A24";
+</script>
+</body>
+</html>
+```
